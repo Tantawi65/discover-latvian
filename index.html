@@ -242,28 +242,6 @@
             margin: 10px 0;
         }
 
-        .btn-speech {
-            background: rgba(240, 90, 126, 0.1);
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            font-size: 1.2rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 6px rgba(240, 90, 126, 0.2);
-            text-decoration: none;
-        }
-
-        .btn-speech:hover {
-            background: rgba(240, 90, 126, 0.2);
-            transform: scale(1.1);
-            box-shadow: 0 6px 12px rgba(240, 90, 126, 0.4);
-        }
-
         .english-meaning {
             font-size: 1rem;
             color: var(--text-light);
@@ -362,10 +340,7 @@
             <div class="success-overlay" id="success-overlay">
                 <div class="success-icon">✨</div>
                 <div>Yes! That means:</div>
-                <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0;">
-                    <div class="latvian-phrase" id="lat-translation" style="margin: 0;"></div>
-                    <button class="btn-speech" onclick="speakLatvian()" title="Listen to Latvian pronunciation">🔊</button>
-                </div>
+                <div class="latvian-phrase" id="lat-translation"></div>
                 <div class="english-meaning" id="eng-translation"></div>
                 <button class="btn-primary" onclick="nextRound()" style="margin-top: 10px; padding: 12px 24px;">Next Round →</button>
             </div>
@@ -507,15 +482,6 @@
             } else {
                 showScreen('win-screen');
             }
-        }
-
-        function speakLatvian() {
-            const text = document.getElementById('lat-translation').textContent;
-            // Fallback to a high-quality, consistent cloud TTS for Latvian
-            // since local OS voices (like Windows) often mispronounce Latvian out-of-the-box.
-            const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=lv&client=tw-ob&q=${encodeURIComponent(text)}`;
-            const audio = new Audio(url);
-            audio.play();
         }
 
         function resetGame() {
